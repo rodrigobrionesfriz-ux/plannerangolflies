@@ -4,12 +4,12 @@
 // Estos datos son públicos por diseño: lo que protege tus pedidos son las reglas de Firestore.
 
 self.FIREBASE_CONFIG = {
-  apiKey: "PEGAR_AQUI",
-  authDomain: "PEGAR_AQUI.firebaseapp.com",
-  projectId: "PEGAR_AQUI",
-  storageBucket: "PEGAR_AQUI.appspot.com",
-  messagingSenderId: "PEGAR_AQUI",
-  appId: "PEGAR_AQUI"
+  apiKey: "AIzaSyC1cPLqFNfAyuXwoqb2bQMpcWuOdBuift0",
+  authDomain: "plannerangolflies.firebaseapp.com",
+  projectId: "plannerangolflies",
+  storageBucket: "plannerangolflies.firebasestorage.app",
+  messagingSenderId: "188899490800",
+  appId: "1:188899490800:web:bf47ac2ae00ee6cd7cfb35"
 };
 
 self.FIREBASE_VAPID_KEY = "PEGAR_CLAVE_VAPID_AQUI";
