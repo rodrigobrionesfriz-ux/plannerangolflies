@@ -23,8 +23,8 @@ Funciona en el celular como una app instalada y cada mañana envía una notifica
 ### 1. Crear el proyecto en Firebase
 
 1. Entra a <https://console.firebase.google.com> y crea un proyecto (por ejemplo `angolflies-pedidos`). Google Analytics no es necesario.
-2. **Authentication** → Comenzar → Método de acceso → activa **Correo electrónico/contraseña**.
-   Luego en la pestaña **Usuarios** → Agregar usuario, con tu correo y una contraseña. Con eso entrarás a la app.
+2. **Authentication** → Comenzar → Método de acceso → activa **Google** (elige tu correo como correo de asistencia y guarda).
+   Opcional: activa también **Correo electrónico/contraseña** como respaldo, por si el ingreso con Google falla en algún celular.
 3. **Firestore Database** → Crear base de datos → modo producción → ubicación `southamerica-east1` (São Paulo).
    En la pestaña **Reglas** pega el contenido de `firestore.rules` y publica.
 4. **Configuración del proyecto** (engranaje) → General → Tus apps → ícono `</>` (Web) → registra la app.
@@ -55,8 +55,8 @@ En el repositorio: **Settings → Secrets and variables → Actions**.
 
 ### 4. Instalar en el celular
 
-- **Android (Chrome):** abre la dirección, entra con tu correo, toca **Activar notificaciones** y luego el menú ⋮ → **Instalar app** (o Agregar a pantalla principal).
-- **iPhone (Safari, iOS 16.4 o más):** abre la dirección, toca **Compartir → Agregar a inicio**, abre la app desde ese ícono, entra y toca **Activar notificaciones**. En iPhone las notificaciones solo funcionan desde el ícono instalado.
+- **Android (Chrome):** abre la dirección, toca **Entrar con Google**, toca **Activar notificaciones** y luego el menú ⋮ → **Instalar app** (o Agregar a pantalla principal).
+- **iPhone (Safari, iOS 16.4 o más):** abre la dirección, toca **Compartir → Agregar a inicio**, abre la app desde ese ícono, toca **Entrar con Google** y luego **Activar notificaciones**. En iPhone las notificaciones solo funcionan desde el ícono instalado.
 
 ### 5. Probar la notificación
 

@@ -3,7 +3,8 @@
 
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {
-  getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut
+  getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut,
+  GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import {
   initializeFirestore, persistentLocalCache, collection, doc, addDoc, updateDoc,
@@ -93,6 +94,28 @@ onAuthStateChanged(auth, (u) => {
     render();
   }, (err) => toast("Error al leer pedidos: " + err.message, 6000));
   revisarNotificaciones();
+});
+
+const proveedorGoogle = new GoogleAuthProvider();
+proveedorGoogle.setCustomParameters({ prompt: "select_account" });
+
+getRedirectResult(auth).catch((err) => {
+  $("#login-error").textContent = "No pude entrar con Google (" + err.code + ").";
+});
+
+$("#btn-google").addEventListener("click", async () => {
+  $("#login-error").textContent = "";
+  try {
+    await signInWithPopup(auth, proveedorGoogle);
+  } catch (err) {
+    const usarRedirect = ["auth/popup-blocked", "auth/operation-not-supported-in-this-environment",
+      "auth/web-storage-unsupported"].includes(err.code);
+    if (usarRedirect) return signInWithRedirect(auth, proveedorGoogle);
+    if (err.code === "auth/popup-closed-by-user" || err.code === "auth/cancelled-popup-request") return;
+    $("#login-error").textContent = err.code === "auth/unauthorized-domain"
+      ? "Falta autorizar este dominio en Firebase (Authentication → Configuración → Dominios autorizados)."
+      : "No pude entrar con Google (" + err.code + ").";
+  }
 });
 
 $("#form-login").addEventListener("submit", async (e) => {
