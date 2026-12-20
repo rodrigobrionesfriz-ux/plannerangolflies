@@ -1,8 +1,8 @@
 :root {
-  --verde: #1f3d2b;
-  --verde-2: #2f5a40;
-  --ambar: #d9932f;
-  --fondo: #f4f1ea;
+  --verde: #193c1e;
+  --verde-2: #2d5a34;
+  --ambar: #b75526;
+  --fondo: #fbf9ef;
   --tarjeta: #ffffff;
   --texto: #1d241f;
   --suave: #6b736d;
@@ -28,9 +28,12 @@ body {
 /* Login */
 #vista-login { display: flex; align-items: center; justify-content: center; padding: 24px; }
 .login-caja { width: 100%; max-width: 360px; text-align: center; }
-.login-logo { width: 88px; height: 88px; border-radius: 22px; }
+.login-logo { width: 100%; max-width: 320px; border-radius: 20px; box-shadow: 0 6px 24px rgba(25,60,30,.12); }
+.login-sub { margin: 14px 0 0; color: var(--suave); font-weight: 600; letter-spacing: .02em; }
+.marca { display: flex; align-items: center; gap: 12px; }
+.marca-icono { width: 44px; height: 44px; border-radius: 12px; background: #fefcf0; }
 .login-caja h1 { margin: 12px 0 0; color: var(--verde); }
-.login-caja form { text-align: left; margin-top: 24px; }
+.login-caja form { text-align: left; }
 .error { color: var(--rojo); min-height: 1.2em; font-size: .9rem; }
 
 /* Barra */
