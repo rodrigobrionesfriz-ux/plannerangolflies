@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1f3d2b">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Pedidos AF">
+  <title>Pedidos · Angol Flies</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css">
+  <script src="firebase-config.js"></script>
+</head>
+<body>
+  <!-- Pantalla de ingreso -->
+  <section id="vista-login" class="vista oculto">
+    <div class="login-caja">
+      <img src="icons/icon-192.png" alt="" class="login-logo">
+      <h1>Angol Flies</h1>
+      <p class="sub">Agenda de pedidos</p>
+      <form id="form-login">
+        <label>Correo<input type="email" id="login-email" autocomplete="username" required></label>
+        <label>Contraseña<input type="password" id="login-pass" autocomplete="current-password" required></label>
+        <button type="submit" class="btn primario">Entrar</button>
+        <p id="login-error" class="error"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- App -->
+  <section id="vista-app" class="vista oculto">
+    <header class="barra">
+      <div>
+        <h1>Pedidos</h1>
+        <p class="sub">Angol Flies Araucanía</p>
+      </div>
+      <div class="barra-acciones">
+        <button id="btn-notif" class="icono" title="Notificaciones" aria-label="Notificaciones">🔔</button>
+        <button id="btn-salir" class="icono" title="Cerrar sesión" aria-label="Cerrar sesión">🚪</button>
+      </div>
+    </header>
+
+    <div id="aviso" class="aviso oculto"></div>
+
+    <section class="resumen">
+      <div class="chip rojo"><span id="r-atrasados">0</span><small>Atrasados</small></div>
+      <div class="chip naranjo"><span id="r-hoy">0</span><small>Hoy y mañana</small></div>
+      <div class="chip verde"><span id="r-semana">0</span><small>Próx. 7 días</small></div>
+      <div class="chip"><span id="r-monto">$0</span><small>Por entregar</small></div>
+    </section>
+
+    <section class="filtros">
+      <input type="search" id="buscar" placeholder="Buscar cliente o mosca…">
+      <div class="tabs" role="tablist">
+        <button class="tab activo" data-filtro="activos">Activos</button>
+        <button class="tab" data-filtro="entregados">Entregados</button>
+        <button class="tab" data-filtro="todos">Todos</button>
+      </div>
+    </section>
+
+    <main id="lista" class="lista"></main>
+
+    <button id="btn-nuevo" class="fab" aria-label="Nuevo pedido">＋</button>
+  </section>
+
+  <!-- Formulario de pedido -->
+  <dialog id="dlg-pedido">
+    <form id="form-pedido" method="dialog">
+      <h2 id="dlg-titulo">Nuevo pedido</h2>
+      <label>Cliente *<input name="cliente" required maxlength="80"></label>
+      <label>WhatsApp<input name="whatsapp" type="tel" inputmode="tel" placeholder="+56 9 1234 5678" maxlength="25"></label>
+      <label>Detalle del pedido *<textarea name="detalle" rows="3" required maxlength="1000" placeholder="Ej: 6 Woolly Bugger negro #8, 4 Adams #14"></textarea></label>
+      <div class="fila">
+        <label>Fecha de entrega *<input name="fechaEntrega" type="date" required></label>
+        <label>Estado
+          <select name="estado">
+            <option>Pendiente</option>
+            <option>En fabricación</option>
+            <option>Listo para entregar</option>
+            <option>Entregado</option>
+            <option>Cancelado</option>
+          </select>
+        </label>
+      </div>
+      <div class="fila">
+        <label>Monto ($)<input name="monto" type="number" inputmode="numeric" min="0" step="1"></label>
+        <label>Fecha del pedido<input name="fechaPedido" type="date"></label>
+      </div>
+      <label>Notas<textarea name="notas" rows="2" maxlength="1000"></textarea></label>
+      <div class="dlg-acciones">
+        <button type="button" id="btn-eliminar" class="btn peligro oculto">Eliminar</button>
+        <span class="espacio"></span>
+        <button type="button" id="btn-cancelar" class="btn">Cancelar</button>
+        <button type="submit" class="btn primario">Guardar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast oculto"></div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

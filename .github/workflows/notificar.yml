@@ -1,0 +1,31 @@
+name: Notificar pedidos
+
+on:
+  schedule:
+    # 11:00 UTC = 8:00 en Chile en horario de verano (7:00 en invierno)
+    - cron: "0 11 * * *"
+  workflow_dispatch:
+    inputs:
+      forzar:
+        description: "Enviar aunque no haya entregas urgentes (para probar)"
+        type: boolean
+        default: true
+
+jobs:
+  notificar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Instalar dependencias
+        working-directory: scripts
+        run: npm install --no-audit --no-fund
+      - name: Enviar resumen
+        working-directory: scripts
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          APP_URL: ${{ vars.APP_URL }}
+          FORZAR: ${{ github.event_name == 'workflow_dispatch' && inputs.forzar }}
+        run: node notificar.mjs
