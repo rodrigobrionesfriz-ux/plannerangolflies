@@ -31,7 +31,7 @@ self.addEventListener("notificationclick", (event) => {
 });
 
 // Caché simple de la "cáscara" de la app para que abra rápido y sin señal.
-const CACHE = "pedidos-af-v1";
+const CACHE = "pedidos-af-v2";
 const ARCHIVOS = ["./", "./index.html", "./styles.css", "./app.js", "./firebase-config.js", "./manifest.json", "./icons/icon-192.png"];
 
 self.addEventListener("install", (e) => {
